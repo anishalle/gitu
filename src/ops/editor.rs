@@ -277,13 +277,13 @@ pub(crate) struct HalfPageUp;
 impl OpTrait for HalfPageUp {
     fn get_action(&self, _target: &ItemData) -> Option<Action> {
         Some(Rc::new(|app, _term| {
-            app.screen_mut().scroll_view_half_page_up();
+            app.screen_mut().scroll_half_page_up();
             Ok(())
         }))
     }
 
     fn display(&self, _state: &State) -> String {
-        "Scroll half page up".into()
+        "Half page up".into()
     }
 }
 
@@ -291,13 +291,13 @@ pub(crate) struct HalfPageDown;
 impl OpTrait for HalfPageDown {
     fn get_action(&self, _target: &ItemData) -> Option<Action> {
         Some(Rc::new(|app, _term| {
-            app.screen_mut().scroll_view_half_page_down();
+            app.screen_mut().scroll_half_page_down();
             Ok(())
         }))
     }
 
     fn display(&self, _state: &State) -> String {
-        "Scroll half page down".into()
+        "Half page down".into()
     }
 }
 

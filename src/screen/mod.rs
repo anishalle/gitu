@@ -171,14 +171,20 @@ impl Screen {
             .unwrap_or(self.cursor)
     }
 
-    pub(crate) fn scroll_view_half_page_up(&mut self) {
+    pub(crate) fn scroll_half_page_up(&mut self) {
         let half_screen = self.size.height as usize / 2;
         self.scroll_view_up(half_screen);
+        // Move the cursor along with the view, re-centering it as a whole
+        // item when the scroll takes it off screen.
+        let nav_mode = self.selected_item_nav_mode();
+        self.update_cursor(nav_mode);
     }
 
-    pub(crate) fn scroll_view_half_page_down(&mut self) {
+    pub(crate) fn scroll_half_page_down(&mut self) {
         let half_screen = self.size.height as usize / 2;
         self.scroll_view_down(half_screen);
+        let nav_mode = self.selected_item_nav_mode();
+        self.update_cursor(nav_mode);
     }
 
     pub(crate) fn scroll_view_up(&mut self, lines: usize) {
